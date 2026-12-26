@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Örnek Güvenlik Sistemleri — Güvenlik Kamera Sistemleri</title>
+<meta name="description" content="Örnek Güvenlik Sistemleri, kablolu ve Wi-Fi güvenlik kamera sistemleri, NVR kayıt çözümleri ve yapay zekâ destekli görüntü analizi sunar. Keşif, kurulum ve 7/24 izleme tek çatı altında.">
+<meta name="theme-color" content="#0A1420">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.unsplash.com data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A1420'/%3E%3Cpath d='M16 6 24 9.2v6.2c0 6.1-3.8 10-8 11.8-4.2-1.8-8-5.7-8-11.8V9.2z' fill='none' stroke='%2338BDF8' stroke-width='2.1' stroke-linejoin='round'/%3E%3Cpath d='m12 16 2.8 2.8 5.2-5.4' fill='none' stroke='%2338BDF8' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<a class="skip-link" href="#main">İçeriğe geç</a>
+
+<!-- kaydırma ilerleme çizgisi -->
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+<!-- ÜST NAVİGASYON -->
+<header class="topbar" id="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#hero" aria-label="Örnek Güvenlik Sistemleri ana sayfa">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 3.5 26 7.5v7c0 7-4.5 11.5-10 13.5-5.5-2-10-6.5-10-13.5v-7z" opacity=".9"/>
+          <path d="m11.3 15.8 3.2 3.2 6.2-6.4"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">Örnek</span>
+        <span class="brand__tagline">Güvenlik Sistemleri</span>
+      </span>
+    </a>
+
+    <nav class="topnav" id="topnav" aria-label="Ana menü">
+      <a href="#hakkimizda" class="topnav__link" data-nav="hakkimizda">Hakkımızda</a>
+      <a href="#teknoloji"  class="topnav__link" data-nav="teknoloji">Teknoloji</a>
+      <a href="#urunler"    class="topnav__link" data-nav="urunler">Ürünler</a>
+      <a href="#iletisim"   class="topnav__link" data-nav="iletisim">İletişim</a>
+    </nav>
+
+    <div class="topbar__actions">
+      <a href="#bize-ulasin" class="cart-link" id="cartLink" aria-label="Sepetim">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2.5 3.5h2.4l2 12.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6l1.4-7.7H6.2"/></svg>
+        <span class="cart-link__count" id="cartCount">0</span>
+      </a>
+      <a href="#bize-ulasin" class="btn btn--primary btn--sm" data-nav="bize-ulasin">Bize Ulaşın</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menüyü aç">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="#hakkimizda">Hakkımızda</a>
+    <a href="#teknoloji">Teknoloji</a>
+    <a href="#urunler">Ürünler</a>
+    <a href="#iletisim">İletişim</a>
+    <a href="#bize-ulasin" class="mobile-menu__cta">Bize Ulaşın</a>
+  </div>
+</header>
+
+<!-- SABİT YAN NAVİGASYON -->
+<nav class="railnav" id="railnav" aria-label="Bölüm navigasyonu">
+  <ul>
+    <li><a href="#hero" data-rail="hero" class="is-active">
+      <span class="railnav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg></span>
+      <span class="railnav__label">Anasayfa</span></a></li>
+    <li><a href="#hakkimizda" data-rail="hakkimizda">
+      <span class="railnav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 20 7v5.5c0 4.6-3.3 7.4-8 8.5-4.7-1.1-8-3.9-8-8.5V7z"/><path d="M9.4 12.2 11.3 14l3.4-3.6"/></svg></span>
+      <span class="railnav__label">Hakkımızda</span></a></li>
+    <li><a href="#teknoloji" data-rail="teknoloji">
+      <span class="railnav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8.2" opacity=".45"/><path d="M12 1.8v2.4M12 19.8v2.4M22.2 12h-2.4M4.2 12H1.8"/></svg></span>
+      <span class="railnav__label">Teknoloji</span></a></li>
+    <li><a href="#urunler" data-rail="urunler">
+      <span class="railnav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="11" rx="2"/><path d="M8 20h8M12 15.5V20"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <span class="railnav__label">Ürünler</span></a></li>
+    <li><a href="#iletisim" data-rail="iletisim">
+      <span class="railnav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-10.6A7 7 0 0 0 5 10.4C5 15.6 12 21 12 21z"/><circle cx="12" cy="10.3" r="2.6"/></svg></span>
+      <span class="railnav__label">İletişim</span></a></li>
+    <li><a href="#bize-ulasin" data-rail="bize-ulasin">
+      <span class="railnav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5h17v11h-17z"/><path d="m4 7 8 6 8-6"/></svg></span>
+      <span class="railnav__label">Bize Ulaşın</span></a></li>
+  </ul>
+</nav>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__radar" aria-hidden="true">
+    <span class="radar__ring"></span><span class="radar__ring"></span><span class="radar__ring"></span>
+    <span class="radar__sweep"></span>
+  </div>
+
+  <div class="wrap hero__inner">
+    <p class="eyebrow eyebrow--light">
+      <span class="pulse" aria-hidden="true"></span>
+      Müşterilerimizin güvenliğini kendi işimiz gibi sahipleniyoruz
+    </p>
+
+    <h1 class="hero__title">
+      Gördüğünüz her kare,<br>
+      <span class="grad">güvende olduğunuzun</span> kanıtıdır.
+    </h1>
+
+    <p class="hero__lead">
+      Örnek Güvenlik Sistemleri; ev, iş yeri ve endüstriyel tesisler için kablolu ve Wi-Fi
+      güvenlik kamera sistemleri tasarlar, kurar ve yönetir. Keşiften kabloya, yapay zekâ
+      destekli görüntü analizinden 7/24 uzaktan izlemeye kadar tüm süreç tek ekipten.
+    </p>
+
+    <div class="hero__cta">
+      <a href="#urunler" class="btn btn--primary">Ürünleri İncele
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#bize-ulasin" class="btn btn--ghost">Ücretsiz Keşif Talebi</a>
+    </div>
+
+    <dl class="hero__stats">
+      <div><dt>Keşif</dt><dd>Ücretsiz</dd></div>
+      <div><dt>Kurulum</dt><dd>TSE/CE</dd></div>
+      <div><dt>Süreç</dt><dd>Şeffaf</dd></div>
+      <div><dt>İzleme</dt><dd>7/24</dd></div>
+    </dl>
+  </div>
+
+  <a href="#hakkimizda" class="hero__scroll" aria-label="Aşağı kaydır">
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+    Kaydırın
+  </a>
+</section>
+
+<!-- ============ HAKKIMIZDA ============ -->
+<section class="section" id="hakkimizda">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">01 — Hakkımızda</p>
+      <h2 class="sec-title">Güvenlik bir ürün değil,<br>doğru kurulmuş bir <em>sistemdir</em>.</h2>
+      <p class="sec-lead">
+        Güvenlik kamerası kurmak bir ürün satmaktan ibaret değil — sahayı doğru okuyup,
+        doğru noktaya doğru çözümü yerleştirmek demek. Konuttan lojistik deposuna,
+        okuldan üretim tesisine kadar her projede aynı özenle çalışıyoruz: önce dinliyoruz,
+        sonra çözüyoruz.
+      </p>
+    </header>
+
+    <div class="about-grid">
+      <article class="about-copy reveal">
+        <h3>Kameradan değil, sahadan başlıyoruz</h3>
+        <p>
+          Bir tesisin güvenliği, katalogdan seçilen kamerayla değil; ölü açıların
+          haritalanmasıyla başlar. Keşif ekibimiz sahayı gezer, ışık koşullarını ölçer,
+          giriş–çıkış akışını çıkarır ve ancak ondan sonra hangi noktaya hangi lens
+          açısının geleceğine karar verir.
+        </p>
+        <h3>Kablo işi, kameranın yarısıdır</h3>
+        <p>
+          En iyi sensör bile kötü çekilmiş bir hattın arkasında değersizdir. Tüm CAT6
+          ve enerji hatlarımız kanal içinden, topraklamalı ve etiketli çekilir; her
+          proje sonunda kat planı üzerinde işlenmiş bir hat şeması teslim edilir.
+        </p>
+        <h3>Kurulumdan sonrası da bize ait</h3>
+        <p>
+          Teslim ettiğimiz her sistem 24 ay garanti ve uzaktan sağlık kontrolü kapsamındadır.
+          Bir kamera çevrimdışı kaldığında bunu siz değil, izleme merkezimiz fark eder.
+        </p>
+      </article>
+
+      <aside class="about-side">
+        <div class="pillar reveal">
+          <span class="pillar__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6.4v5.2c0 4.7-3.3 7.7-8 9.4-4.7-1.7-8-4.7-8-9.4V6.4z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg></span>
+          <h4>TSE ve CE uyumlu donanım</h4>
+          <p>Yalnızca sertifikalı, servis ağı Türkiye'de bulunan markalarla çalışırız.</p>
+        </div>
+        <div class="pillar reveal">
+          <span class="pillar__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10.5" r="2.4"/></svg></span>
+          <h4>KVKK'ya uygun kayıt politikası</h4>
+          <p>Kayıt süresi, maskeleme ve erişim yetkileri mevzuata göre yapılandırılır.</p>
+        </div>
+        <div class="pillar reveal">
+          <span class="pillar__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/></svg></span>
+          <h4>4 saatte yerinde müdahale</h4>
+          <p>Sözleşmeli müşterilerimizde arıza bildirimi sonrası ortalama varış süremiz.</p>
+        </div>
+        <div class="pillar reveal">
+          <span class="pillar__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17V9.5M9.3 17V5M14.7 17v-8M20 17V7.5"/><path d="M3 20.5h18"/></svg></span>
+          <h4>Ölçeklenebilir mimari</h4>
+          <p>4 kameralı bir dükkân da, 400 kameralı bir tesis de aynı panelden yönetilir.</p>
+        </div>
+      </aside>
+    </div>
+
+    <ol class="steps reveal" aria-label="Çalışma sürecimiz">
+      <li><span class="steps__no">01</span><h4>Keşif</h4><p>Sahada ölü açı, ışık ve mesafe analizi. Ücretsiz.</p></li>
+      <li><span class="steps__no">02</span><h4>Projelendirme</h4><p>Kat planı üzerinde kamera ve hat yerleşimi.</p></li>
+      <li><span class="steps__no">03</span><h4>Kurulum</h4><p>Kablolama, montaj, NVR yapılandırma ve test.</p></li>
+      <li><span class="steps__no">04</span><h4>Devreye alma</h4><p>Mobil erişim kurulumu ve kullanıcı eğitimi.</p></li>
+      <li><span class="steps__no">05</span><h4>Bakım</h4><p>Uzaktan sağlık kontrolü ve periyodik lens temizliği.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ TEKNOLOJİ / 3D PARÇA ANİMASYONU ============ -->
+<section class="anatomy" id="teknoloji" aria-labelledby="anatomyTitle">
+  <div class="anatomy__fade anatomy__fade--top" aria-hidden="true"></div>
+
+  <div class="anatomy__scroll" id="anatomyScroll">
+    <div class="anatomy__sticky">
+
+      <div class="anatomy__head">
+        <p class="eyebrow eyebrow--steel">02 — Teknoloji</p>
+        <h2 class="anatomy__title" id="anatomyTitle">Bir kameranın içinde ne var?</h2>
+      </div>
+
+      <div class="anatomy__stage">
+        <canvas id="anatomyCanvas" role="img"
+                aria-label="Güvenlik kamerasının parçalarına ayrılarak açıldığı üç boyutlu görsel dizisi"></canvas>
+        <p class="anatomy__loading" id="anatomyLoading" aria-live="polite">Parçalar hazırlanıyor <span id="anatomyPct">0</span>%</p>
+      </div>
+
+      <div class="anatomy__panel">
+        <ol class="anatomy__steps" id="anatomySteps" aria-hidden="true">
+          <li><i>01</i></li><li><i>02</i></li><li><i>03</i></li><li><i>04</i></li><li><i>05</i></li>
+        </ol>
+
+        <div class="anatomy__texts" id="anatomyTexts">
+          <article class="atext is-active" data-step="0">
+            <span class="atext__no">01 / 05</span>
+            <h3>Kapalı gövde — IP66 dış mekân sınıfı</h3>
+            <p>
+              Tek parça polikarbonat kabuk, contalı arka kapak ve conta kanalı sayesinde
+              toz geçirmez; her yönden gelen kuvvetli su püskürtmesine dayanır.
+              −30 °C ile +60 °C arasında kesintisiz çalışır.
+            </p>
+            <ul class="atext__specs">
+              <li><b>Koruma</b> IP66 / IK08</li>
+              <li><b>Gövde</b> UV dayanımlı polikarbonat</li>
+              <li><b>Sıcaklık</b> −30 °C … +60 °C</li>
+            </ul>
+          </article>
+
+          <article class="atext" data-step="1">
+            <span class="atext__no">02 / 05</span>
+            <h3>Ön panel ve PIR hareket sensörü</h3>
+            <p>
+              Ön kapağın altındaki pasif kızılötesi sensör, ısı değişimini algılayarak
+              gerçek hareketi yaprak titremesinden ayırır. Böylece kayıt yalnızca anlamlı
+              olayda başlar; diskiniz boş yere dolmaz, telefonunuz boş yere ötmez.
+            </p>
+            <ul class="atext__specs">
+              <li><b>Algılama</b> PIR + görüntü analizi</li>
+              <li><b>Menzil</b> 10 m / 110°</li>
+              <li><b>Yanlış alarm</b> %92 azalma</li>
+            </ul>
+          </article>
+
+          <article class="atext" data-step="2">
+            <span class="atext__no">03 / 05</span>
+            <h3>Lens modülü — f/2.0 geniş açı optik</h3>
+            <p>
+              Altı elemanlı cam lens grubu ve IR kesme filtresi, gündüz doğru renk,
+              gece maksimum ışık toplama sağlar. Geniş diyafram açıklığı loş koridorda
+              bile bulanıklık olmadan net kare üretir.
+            </p>
+            <ul class="atext__specs">
+              <li><b>Diyafram</b> f/2.0</li>
+              <li><b>Görüş açısı</b> 110° yatay</li>
+              <li><b>Filtre</b> Motorlu IR-cut</li>
+            </ul>
+          </article>
+
+          <article class="atext" data-step="3">
+            <span class="atext__no">04 / 05</span>
+            <h3>Görüntü işlemci kartı ve IR LED dizisi</h3>
+            <p>
+              Kartın üzerindeki sistem yongası, görüntüyü daha kameradan çıkmadan
+              işler: insan ve araç ayrımını burada yapar, H.265+ ile sıkıştırır ve
+              bant genişliğini yarıya indirir. Kartın iki yanındaki kızılötesi LED
+              çubukları, karanlıkta 30 metreye kadar görüş sağlar.
+            </p>
+            <ul class="atext__specs">
+              <li><b>Yonga</b> Yerleşik AI çekirdeği</li>
+              <li><b>Sıkıştırma</b> H.265+ / H.264</li>
+              <li><b>Gece görüşü</b> 30 m kızılötesi</li>
+            </ul>
+          </article>
+
+          <article class="atext" data-step="4">
+            <span class="atext__no">05 / 05</span>
+            <h3>Mafsal, taban ve montaj sistemi</h3>
+            <p>
+              Üç eksenli bilyalı mafsal, kamerayı montajdan sonra milimetrik açıyla
+              sabitler. Metal çekirdekli taban duvara, tavana veya direğe aynı vida
+              deliğiyle bağlanır; kablo gövdenin içinden geçtiği için dışarıda kesilebilecek
+              hiçbir hat kalmaz.
+            </p>
+            <ul class="atext__specs">
+              <li><b>Mafsal</b> 3 eksen, 360° dönüş</li>
+              <li><b>Montaj</b> Duvar / tavan / direk</li>
+              <li><b>Kablolama</b> Gövde içi gizli geçiş</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="anatomy__hint" id="anatomyHint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v14"/><path d="m6.5 12.5 5.5 5.5 5.5-5.5"/></svg>
+          Parçalara ayırmak için kaydırın
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="anatomy__fade anatomy__fade--bottom" aria-hidden="true"></div>
+</section>
+
+<!-- ============ ÜRÜNLER ============ -->
+<section class="section section--products" id="urunler">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">03 — Ürünler</p>
+      <h2 class="sec-title">İki bağlantı mimarisi,<br>tek yönetim paneli.</h2>
+      <p class="sec-lead">
+        Sürekli kayıt ve yüksek çözünürlük gerekiyorsa kablolu; hızlı kurulum ve
+        esneklik gerekiyorsa Wi-Fi. Aşağıdaki iki kategoriden ihtiyacınıza uyanı seçin —
+        hepsi aynı uygulamadan izlenir.
+      </p>
+    </header>
+
+    <div class="tabs reveal">
+      <div class="tabs__list" role="tablist" aria-label="Ürün kategorileri">
+        <button class="tab is-active" role="tab" id="tab-kablolu" aria-selected="true"  aria-controls="panel-kablolu" data-panel="kablolu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3v4.5M17.5 3v4.5"/><rect x="4" y="7.5" width="5" height="5" rx="1.2"/><rect x="15" y="7.5" width="5" height="5" rx="1.2"/><path d="M6.5 12.5V16a5.5 5.5 0 0 0 5.5 5.5"/><path d="M17.5 12.5V16"/></svg>
+          Kablolu Sistemler
+        </button>
+        <button class="tab" role="tab" id="tab-wifi" aria-selected="false" aria-controls="panel-wifi" data-panel="wifi" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.8a15 15 0 0 1 19 0"/><path d="M5.8 12.6a10 10 0 0 1 12.4 0"/><path d="M9.1 16.3a5 5 0 0 1 5.8 0"/><circle cx="12" cy="19.6" r="1.2" fill="currentColor" stroke="none"/></svg>
+          Wi-Fi Sistemler
+        </button>
+      </div>
+      <p class="tabs__note" id="tabsNote">Kablolu sistemler kesintisiz güç ve sabit bant genişliği ister; karşılığında 7/24 kesintisiz kayıt verir.</p>
+    </div>
+
+    <!-- KABLOLU -->
+    <div class="prod-grid" id="panel-kablolu" role="tabpanel" aria-labelledby="tab-kablolu" tabindex="0">
+
+      <article class="card reveal">
+        <a class="card__media" href="urun.html?id=sv-b420" aria-label="SV-B420 Bullet detayına git">
+          <img src="https://images.unsplash.com/photo-1496368077930-c1e31b4e5b44?auto=format&fit=crop&w=900&q=80" alt="Duvara monte edilmiş iki adet beyaz bullet tipi güvenlik kamerası" loading="lazy" width="900" height="600">
+          <span class="tag tag--wire">PoE</span>
+        </a>
+        <div class="card__body">
+          <h3><a href="urun.html?id=sv-b420">SV-B420 Bullet</a></h3>
+          <p class="card__sub">Dış mekân · 4 MP · 30 m gece görüşü</p>
+          <p>Uzun menzilli bahçe, otopark ve cephe izlemesi için klasik bullet gövde. Tek kabloyla hem enerji hem veri.</p>
+          <ul class="card__specs">
+            <li>4 MP / 2560×1440</li><li>PoE 802.3af</li><li>IP67 gövde</li><li>H.265+ kayıt</li>
+          </ul>
+          <div class="card__actions">
+            <a class="card__link" href="urun.html?id=sv-b420">İncele
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button type="button" class="btn btn--outline btn--sm add-to-cart" data-product-id="sv-b420">Sepete Ekle<span class="add-to-cart__count" hidden>0</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <a class="card__media" href="urun.html?id=sv-d510" aria-label="SV-D510 Dome detayına git">
+          <img src="https://images.unsplash.com/photo-1643123182527-3bd30840e7ed?auto=format&fit=crop&w=900&q=80" alt="Bina tavanına monte edilmiş kubbe tipi güvenlik kamerası" loading="lazy" width="900" height="600">
+          <span class="tag tag--wire">PoE</span>
+        </a>
+        <div class="card__body">
+          <h3><a href="urun.html?id=sv-d510">SV-D510 Dome</a></h3>
+          <p class="card__sub">İç mekân / tavan · 5 MP · vandal korumalı</p>
+          <p>Mağaza, okul ve koridorlarda dikkat çekmeden geniş alan tarar. Metal kubbe darbeye karşı IK10 sınıfında.</p>
+          <ul class="card__specs">
+            <li>5 MP / 2880×1620</li><li>IK10 darbe direnci</li><li>106° geniş açı</li><li>Dahili mikrofon</li>
+          </ul>
+          <div class="card__actions">
+            <a class="card__link" href="urun.html?id=sv-d510">İncele
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button type="button" class="btn btn--outline btn--sm add-to-cart" data-product-id="sv-d510">Sepete Ekle<span class="add-to-cart__count" hidden>0</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <a class="card__media" href="urun.html?id=sv-t340" aria-label="SV-T340 Turret ColorVu detayına git">
+          <img src="https://images.unsplash.com/photo-1549109926-58f039549485?auto=format&fit=crop&w=900&q=80" alt="Duvara asılı beyaz gözetleme kamerası" loading="lazy" width="900" height="600">
+          <span class="tag tag--wire">PoE</span>
+        </a>
+        <div class="card__body">
+          <h3><a href="urun.html?id=sv-t340">SV-T340 Turret ColorVu</a></h3>
+          <p class="card__sub">Dış mekân · 4 MP · 24 saat renkli</p>
+          <p>Kızılötesi yerine beyaz ışık kullanır; gece de siyah-beyaz değil renkli görüntü kaydeder. Kıyafet ve araç rengi seçilebilir.</p>
+          <ul class="card__specs">
+            <li>f/1.0 diyafram</li><li>Gece renkli görüntü</li><li>Sesli uyarı hoparlörü</li><li>IP67</li>
+          </ul>
+          <div class="card__actions">
+            <a class="card__link" href="urun.html?id=sv-t340">İncele
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button type="button" class="btn btn--outline btn--sm add-to-cart" data-product-id="sv-t340">Sepete Ekle<span class="add-to-cart__count" hidden>0</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <a class="card__media" href="urun.html?id=sv-p900" aria-label="SV-P900 PTZ detayına git">
+          <img src="https://images.unsplash.com/photo-1618482914248-29272d021005?auto=format&fit=crop&w=900&q=80" alt="Siyah gri gövdeli hareketli gözetleme kamerası" loading="lazy" width="900" height="600">
+          <span class="tag tag--wire">PoE+</span>
+        </a>
+        <div class="card__body">
+          <h3><a href="urun.html?id=sv-p900">SV-P900 PTZ</a></h3>
+          <p class="card__sub">Geniş saha · 25× optik zoom · otomatik takip</p>
+          <p>Fabrika sahası, liman ve site girişleri için. Hareket algıladığında hedefi kendi kendine izler, plaka okunacak kadar yakınlaşır.</p>
+          <ul class="card__specs">
+            <li>25× optik zoom</li><li>360° sonsuz dönüş</li><li>Otomatik hedef takibi</li><li>150 m IR</li>
+          </ul>
+          <div class="card__actions">
+            <a class="card__link" href="urun.html?id=sv-p900">İncele
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button type="button" class="btn btn--outline btn--sm add-to-cart" data-product-id="sv-p900">Sepete Ekle<span class="add-to-cart__count" hidden>0</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <a class="card__media" href="urun.html?id=sv-a700" aria-label="SV-A700 Plaka Tanıma detayına git">
+          <img src="https://images.unsplash.com/photo-1585206031650-9e9a7c87dcfe?auto=format&fit=crop&w=900&q=80" alt="Kablolu bağlantılı beyaz ve siyah gözetleme cihazı" loading="lazy" width="900" height="600">
+          <span class="tag tag--wire">ANPR</span>
+        </a>
+        <div class="card__body">
+          <h3><a href="urun.html?id=sv-a700">SV-A700 Plaka Tanıma</a></h3>
+          <p class="card__sub">Giriş kontrol · 4 MP · yerleşik AI</p>
+          <p>Bariyer ve otopark girişlerinde plakayı 60 km/s hıza kadar okur, tanımlı listedeki araca kapıyı kendisi açtırır.</p>
+          <ul class="card__specs">
+            <li>%98 okuma başarımı</li><li>Beyaz/kara liste</li><li>Röle çıkışı</li><li>Gece plaka modu</li>
+          </ul>
+          <div class="card__actions">
+            <a class="card__link" href="urun.html?id=sv-a700">İncele
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button type="button" class="btn btn--outline btn--sm add-to-cart" data-product-id="sv-a700">Sepete Ekle<span class="add-to-cart__count" hidden>0</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <a class="card__media" href="urun.html?id=sv-nvr16" aria-label="SV-NVR16 Kayıt Ünitesi detayına git">
+          <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&w=900&q=80" alt="Çok sayıda güvenlik ekranının bulunduğu izleme merkezi duvarı" loading="lazy" width="900" height="600">
+          <span class="tag tag--wire">NVR</span>
+        </a>
+        <div class="card__body">
+          <h3><a href="urun.html?id=sv-nvr16">SV-NVR16 Kayıt Ünitesi</a></h3>
+          <p class="card__sub">16 kanal · 2× 8 TB disk · RAID 1</p>
+          <p>Tüm kablolu kameraların beyni. Aynı anda 16 akışı kaydeder, iki diske eşzamanlı yazarak tek disk arızasında kayıp yaşatmaz.</p>
+          <ul class="card__specs">
+            <li>16 PoE portu</li><li>90 güne kadar arşiv</li><li>RAID 1 yedekleme</li><li>Uzaktan erişim</li>
+          </ul>
+          <div class="card__actions">
+            <a class="card__link" href="urun.html?id=sv-nvr16">İncele
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button type="button" class="btn btn--outline btn--sm add-to-cart" data-product-id="sv-nvr16">Sepete Ekle<span class="add-to-cart__count" hidden>0</span></button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- WI-FI -->
+    <div class="prod-grid" id="panel-wifi" role="tabpanel" aria-labelledby="tab-wifi" tabindex="0" hidden>
+
+      <article class="card reveal">
+        <a class="card__media" href="urun.html?id=aircam-mini" aria-label="AirCam Mini 2K detayına git">
+          <img src="https://images.unsplash.com/photo-1589935447067-5531094415d1?auto=format&fit=crop&w=900&q=80" alt="Sehpa üzerinde duran beyaz ve siyah kablosuz iç mekân kamerası" loading="lazy" width="900" height="600">
+          <span class="tag tag--wifi">Wi-Fi 6</span>
+        </a>
+        <div class="card__body">
+          <h3><a href="urun.html?id=aircam-mini">AirCam Mini 2K</a></h3>
+          <p class="card__sub">İç mekân · 2K · beş dakikada kurulum</p>
+          <p>Prize tak, uygulamadan QR okut, bitti. Bebek odası, salon ve küçük ofisler için en hızlı başlangıç.</p>
+          <ul class="card__specs">
+            <li>2304×1296</li><li>Çift yönlü ses</li><li>microSD 256 GB</li><li>Wi-Fi 6 / 2.4–5 GHz</li>
+          </ul>
+          <div class="card__actions">
+            <a class="card__link" href="urun.html?id=aircam-mini">İncele
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button type="button" class="btn btn--outline btn--sm add-to-cart" data-product-id="aircam-mini">Sepete Ekle<span class="add-to-cart__count" hidden>0</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <a class="card__media" href="urun.html?id=aircam-pan" aria-label="AirCam Pan 360° detayına git">
+          <img src="https://images.unsplash.com/photo-1528312635006-8ea0bc49ec63?auto=format&fit=crop&w=900&q=80" alt="Direk üzerine monte edilmiş beyaz güvenlik kamerası" loading="lazy" width="900" height="600">
+          <span class="tag tag--wifi">Pan-Tilt</span>
+        </a>
+        <div class="card__body">
+          <h3><a href="urun.html?id=aircam-pan">AirCam Pan 360°</a></h3>
+          <p class="card__sub">İç mekân · 3 MP · motorlu tarama</p>
+          <p>Tek kamerayla tüm odayı döner. Hareket gördüğünde kendisi çevirip hedefi kadraja alır, siz uygulamadan yön veremeseniz bile.</p>
+          <ul class="card__specs">
+            <li>355° yatay / 90° dikey</li><li>Otomatik hedef takibi</li><li>Gizlilik modu</li><li>Sesli sirenli uyarı</li>
+          </ul>
+          <div class="card__actions">
+            <a class="card__link" href="urun.html?id=aircam-pan">İncele
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button type="button" class="btn btn--outline btn--sm add-to-cart" data-product-id="aircam-pan">Sepete Ekle<span class="add-to-cart__count" hidden>0</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <a class="card__media" href="urun.html?id=aircam-solar" aria-label="AirCam Solar 4G detayına git">
+          <img src="https://images.unsplash.com/photo-1712095314547-31ab72fdc1b9?auto=format&fit=crop&w=900&q=80" alt="Bir binanın dış cephesine takılmış kablosuz güvenlik kamerası" loading="lazy" width="900" height="600">
+          <span class="tag tag--wifi">4G + Solar</span>
+        </a>
+        <div class="card__body">
+          <h3><a href="urun.html?id=aircam-solar">AirCam Solar 4G</a></h3>
+          <p class="card__sub">Dış mekân · bataryalı · elektriksiz nokta</p>
+          <p>Bağ, şantiye ve tarla gibi ne elektrik ne internet olan yerler için. Güneş paneliyle şarj olur, SIM kartla yayın yapar.</p>
+          <ul class="card__specs">
+            <li>10.000 mAh batarya</li><li>Güneş paneli dahil</li><li>4G LTE / SIM</li><li>PIR uyandırma</li>
+          </ul>
+          <div class="card__actions">
+            <a class="card__link" href="urun.html?id=aircam-solar">İncele
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button type="button" class="btn btn--outline btn--sm add-to-cart" data-product-id="aircam-solar">Sepete Ekle<span class="add-to-cart__count" hidden>0</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <a class="card__media" href="urun.html?id=aircam-duo" aria-label="AirCam Duo detayına git">
+          <img src="https://images.unsplash.com/photo-1563920443079-783e5c786b83?auto=format&fit=crop&w=900&q=80" alt="Yan yana duran iki gri gözetleme kamerası" loading="lazy" width="900" height="600">
+          <span class="tag tag--wifi">Çift Lens</span>
+        </a>
+        <div class="card__body">
+          <h3><a href="urun.html?id=aircam-duo">AirCam Duo</a></h3>
+          <p class="card__sub">Dış mekân · 2×2K · 180° birleşik görüntü</p>
+          <p>İki lensin görüntüsünü tek panoramik kareye diker. Bir kamera parasıyla köşe dönen iki cepheyi birden görürsünüz.</p>
+          <ul class="card__specs">
+            <li>180° panorama</li><li>İnsan / araç ayrımı</li><li>Spot ışık</li><li>IP66</li>
+          </ul>
+          <div class="card__actions">
+            <a class="card__link" href="urun.html?id=aircam-duo">İncele
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button type="button" class="btn btn--outline btn--sm add-to-cart" data-product-id="aircam-duo">Sepete Ekle<span class="add-to-cart__count" hidden>0</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <a class="card__media" href="urun.html?id=aircam-doorbell" aria-label="AirCam Doorbell detayına git">
+          <img src="https://images.unsplash.com/photo-1716380703770-c3dd70781e82?auto=format&fit=crop&w=900&q=80" alt="Duvara monte edilmiş ışıklı kablosuz cihazın yakın çekimi" loading="lazy" width="900" height="600">
+          <span class="tag tag--wifi">Kapı Zili</span>
+        </a>
+        <div class="card__body">
+          <h3><a href="urun.html?id=aircam-doorbell">AirCam Doorbell</a></h3>
+          <p class="card__sub">Kapı önü · 2K · dikey kadraj</p>
+          <p>Kapının önünü tepeden tırnağa gösteren dikey görüş alanı. Zile basılmadan önce yaklaşan kişiyi de kaydeder.</p>
+          <ul class="card__specs">
+            <li>1:1 dikey görüş</li><li>Bataryalı veya kablolu</li><li>Anlık bildirim</li><li>Hazır sesli yanıt</li>
+          </ul>
+          <div class="card__actions">
+            <a class="card__link" href="urun.html?id=aircam-doorbell">İncele
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button type="button" class="btn btn--outline btn--sm add-to-cart" data-product-id="aircam-doorbell">Sepete Ekle<span class="add-to-cart__count" hidden>0</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <a class="card__media" href="urun.html?id=aircam-homekit" aria-label="AirCam Home Kit detayına git">
+          <img src="https://images.unsplash.com/photo-1722488359737-7a9b8a8436c7?auto=format&fit=crop&w=900&q=80" alt="Masa üzerinde bir arada duran kablosuz güvenlik cihazları seti" loading="lazy" width="900" height="600">
+          <span class="tag tag--wifi">4'lü Set</span>
+        </a>
+        <div class="card__body">
+          <h3><a href="urun.html?id=aircam-homekit">AirCam Home Kit</a></h3>
+          <p class="card__sub">Ev paketi · 4 kamera + baz istasyonu</p>
+          <p>Müstakil ev ve dubleksler için hazır set. Baz istasyonu kayıtları yerelde tutar, aylık bulut ücreti ödemezsiniz.</p>
+          <ul class="card__specs">
+            <li>4× 2K kamera</li><li>1 TB yerel kayıt</li><li>Bulut aboneliği isteğe bağlı</li><li>Tek uygulama</li>
+          </ul>
+          <div class="card__actions">
+            <a class="card__link" href="urun.html?id=aircam-homekit">İncele
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button type="button" class="btn btn--outline btn--sm add-to-cart" data-product-id="aircam-homekit">Sepete Ekle<span class="add-to-cart__count" hidden>0</span></button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="compare reveal">
+      <h3>Hangisi size uygun?</h3>
+      <div class="compare__table" role="table" aria-label="Kablolu ve Wi-Fi sistem karşılaştırması">
+        <div class="compare__row compare__row--head" role="row">
+          <span role="columnheader">Kriter</span><span role="columnheader">Kablolu (PoE)</span><span role="columnheader">Wi-Fi</span>
+        </div>
+        <div class="compare__row" role="row"><span role="cell">Kurulum süresi</span><span role="cell">1–2 gün (kablolama)</span><span role="cell">Aynı gün</span></div>
+        <div class="compare__row" role="row"><span role="cell">Kayıt sürekliliği</span><span role="cell">Kesintisiz 7/24</span><span role="cell">Olay bazlı / sürekli</span></div>
+        <div class="compare__row" role="row"><span role="cell">Görüntü kalitesi</span><span role="cell">4–8 MP, sabit</span><span role="cell">2–4 MP, sinyale bağlı</span></div>
+        <div class="compare__row" role="row"><span role="cell">Elektrik ihtiyacı</span><span role="cell">Tek kablodan (PoE)</span><span role="cell">Priz veya batarya</span></div>
+        <div class="compare__row" role="row"><span role="cell">En uygun yer</span><span role="cell">İş yeri, tesis, site</span><span role="cell">Ev, dükkân, kiralık alan</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ İLETİŞİM ============ -->
+<section class="section section--dark" id="iletisim">
+  <div class="wrap">
+    <header class="sec-head sec-head--light reveal">
+      <p class="eyebrow eyebrow--light">04 — İletişim</p>
+      <h2 class="sec-title">Bize nereden ulaşabilirsiniz?</h2>
+      <p class="sec-lead">
+        Teknik destek hattımız hafta içi 08.00–20.00 arası açıktır. Sözleşmeli müşterilerimiz
+        için 7/24 acil arıza hattı ayrıca çalışır.
+      </p>
+    </header>
+
+    <div class="contact-grid">
+      <a class="ccard reveal" href="tel:+902120000000">
+        <span class="ccard__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.6 4-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg></span>
+        <h4>Telefon</h4><p>+90 212 000 00 00</p><span class="ccard__meta">Hafta içi 08.00 – 20.00</span>
+      </a>
+      <a class="ccard reveal" href="mailto:destek@ornek.com">
+        <span class="ccard__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.6 6.6 8.4 6.2 8.4-6.2"/></svg></span>
+        <h4>E-posta</h4><p>destek@ornek.com</p><span class="ccard__meta">Ortalama yanıt: 3 saat</span>
+      </a>
+      <div class="ccard reveal">
+        <span class="ccard__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-10.6A7 7 0 0 0 5 10.4C5 15.6 12 21 12 21z"/><circle cx="12" cy="10.3" r="2.6"/></svg></span>
+        <h4>Merkez ofis</h4><p>İstanbul</p><span class="ccard__meta">Örnek Mah. Örnek Cad. No:1</span>
+      </div>
+      <div class="ccard reveal">
+        <span class="ccard__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.8V12l3.4 2"/></svg></span>
+        <h4>Acil arıza hattı</h4><p>+90 500 000 00 00</p><span class="ccard__meta">7/24 · sözleşmeli müşteriler</span>
+      </div>
+    </div>
+
+    <div class="coverage reveal">
+      <h3>Hizmet bölgelerimiz</h3>
+      <ul>
+        <li>İstanbul (Anadolu &amp; Avrupa)</li><li>Kocaeli</li><li>Ankara</li>
+        <li>İzmir</li><li>Bursa</li><li>Tekirdağ</li><li>Sakarya</li><li>Antalya</li>
+      </ul>
+      <p class="coverage__note">Listede olmayan iller için proje bazlı ekip görevlendiriyoruz — formdan yazmanız yeterli.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BİZE ULAŞIN ============ -->
+<section class="section section--form" id="bize-ulasin">
+  <div class="wrap">
+    <div class="form-layout">
+      <div class="form-intro reveal">
+        <p class="eyebrow">05 — Bize Ulaşın</p>
+        <h2 class="sec-title">Keşif ücretsiz,<br>teklif bağlayıcı değil.</h2>
+        <p class="sec-lead">
+          Formu doldurun; ekibimiz 1 iş günü içinde sizi arayıp ihtiyacınızı dinlesin.
+          Ardından sahaya gelip ölçüm alalım ve kat planınız üzerinde hazırlanmış
+          bir yerleşim önerisiyle dönelim.
+        </p>
+        <ul class="form-intro__list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Keşif ve projelendirme ücretsizdir</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Tüm kurulumlarda 24 ay garanti</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Verileriniz KVKK kapsamında işlenir</li>
+        </ul>
+
+        <div class="cart-summary" id="cartSummary">
+          <h3 class="cart-summary__title">Sepetiniz</h3>
+          <p class="cart-summary__empty" id="cartEmpty">Sepetiniz boş. <a href="#urunler">Ürünler</a> bölümünden ilgilendiğiniz modelleri ekleyebilirsiniz.</p>
+          <ul class="cart-summary__list" id="cartList" hidden></ul>
+        </div>
+      </div>
+
+      <form class="form-card reveal" id="contactForm" novalidate>
+        <!-- görünmez, yalnızca botların doldurduğu tuzak alan -->
+        <input type="text" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div id="formError" class="form-summary" role="alert" tabindex="-1" hidden></div>
+
+        <div class="field">
+          <label for="f-name">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="h-name">
+          <small id="h-name" class="hint">Size nasıl hitap edelim?</small>
+          <small class="err" data-err="f-name" hidden></small>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="f-phone">Telefon <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="13" placeholder="533 212 46 50" aria-describedby="h-phone">
+            <small id="h-phone" class="hint">Başında 0 olmadan yazın — sadece keşif randevusu için aranır.</small>
+            <small class="err" data-err="f-phone" hidden></small>
+          </div>
+          <div class="field">
+            <label for="f-mail">E-posta</label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="h-mail">
+            <small id="h-mail" class="hint">Teklifi yazılı almak isterseniz.</small>
+            <small class="err" data-err="f-mail" hidden></small>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="f-type">Sistem türü</label>
+            <select id="f-type" name="type">
+              <option value="kablolu">Kablolu (PoE) sistem</option>
+              <option value="wifi">Wi-Fi sistem</option>
+              <option value="hibrit">İkisi birlikte / emin değilim</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-place">Kurulum yeri</label>
+            <select id="f-place" name="place">
+              <option value="konut">Konut / villa</option>
+              <option value="isyeri">Dükkân / ofis</option>
+              <option value="tesis">Fabrika / depo</option>
+              <option value="site">Site / apartman</option>
+              <option value="diger">Diğer</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-msg">Kısaca ihtiyacınız</label>
+          <textarea id="f-msg" name="message" rows="4" maxlength="600" aria-describedby="h-msg" placeholder="Örn. 180 m² dükkân, 6 kamera ve kasa üstü bir nokta düşünüyoruz."></textarea>
+          <small id="h-msg" class="hint">Alan büyüklüğü ve yaklaşık kamera sayısı işimizi hızlandırır.</small>
+          <small class="err" data-err="f-msg" hidden></small>
+        </div>
+
+        <label class="check">
+          <input id="f-kvkk" name="kvkk" type="checkbox" required>
+          <span><a href="kvkk.html" target="_blank" rel="noopener">Aydınlatma Metni</a>'ni okudum, bilgilerimin bu kapsamda işlenmesini onaylıyorum. <span class="req" aria-hidden="true">*</span></span>
+        </label>
+        <small class="err" data-err="f-kvkk" hidden></small>
+
+        <button class="btn btn--primary btn--block" type="submit" id="submitBtn">
+          <span class="btn__label">Keşif Talebi Gönder</span>
+          <svg class="btn__spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".25"/><path d="M21 12a9 9 0 0 0-9-9" stroke-linecap="round"/></svg>
+        </button>
+
+        <p class="form-note">Gönderdiğiniz bilgiler yalnızca keşif talebinizi değerlendirmek için kullanılır.</p>
+        <div id="formSuccess" class="form-success" role="status" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="brand__text">
+        <span class="brand__name">Örnek</span>
+        <span class="brand__tagline">Güvenlik Sistemleri</span>
+      </span>
+      <p>Güvenlik kamera sistemleri, ağ altyapısı ve uzaktan izleme çözümleri.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Alt menü">
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#teknoloji">Teknoloji</a>
+      <a href="#urunler">Ürünler</a>
+      <a href="#iletisim">İletişim</a>
+      <a href="#bize-ulasin">Bize Ulaşın</a>
+      <a href="kvkk.html">Aydınlatma Metni</a>
+    </nav>
+    <p class="footer__legal">© 2026 Örnek Güvenlik Sistemleri · Tanıtım amaçlı örnek sitedir.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

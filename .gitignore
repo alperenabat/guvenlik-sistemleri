@@ -1,0 +1,15 @@
+# Gercek veritabani sifresini icerir — asla commit edilmemeli.
+# Onun yerine sifresiz ornek dosya olan config.example.php commit edilir.
+config.php
+
+# Ziyaretci IP adreslerini (hiz siniri kayitlari) icerir — kisisel veri,
+# git gecmisine kalici olarak girmemeli.
+data/
+
+# Eski Node.js denemesinden kalma olabilecek dosyalar (artik kullanilmiyor)
+node_modules/
+.env
+
+# Isletim sistemi / editor dosyalari
+.DS_Store
+Thumbs.db

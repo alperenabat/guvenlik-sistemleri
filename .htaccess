@@ -1,0 +1,15 @@
+# Gizli dosya ve klasörleri (.git, .env, .htaccess'in kendisi vb.) tarayıcıdan
+# tamamen gizle — kazara .git klasörünü de hosting'e yüklerseniz bile
+# dışarıdan kimse içeriğine erişemez.
+RewriteEngine On
+RewriteRule "(^|/)\." - [F]
+
+# config.php içindeki veritabanı bilgileri, sunucu tarafında çalıştığı için
+# zaten tarayıcıya hiç gönderilmez — ama olası bir yanlış PHP yapılandırmasına
+# karşı ekstra bir güvenlik katmanı olarak burada da açıkça engelliyoruz.
+<Files "config.php">
+    Require all denied
+</Files>
+<Files "guvenlik.php">
+    Require all denied
+</Files>

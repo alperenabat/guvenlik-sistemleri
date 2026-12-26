@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aydınlatma Metni — Örnek Güvenlik Sistemleri</title>
+<meta name="description" content="Örnek Güvenlik Sistemleri keşif talebi formu için 6698 sayılı KVKK kapsamında kişisel verilerin işlenmesine ilişkin aydınlatma metni.">
+<meta name="theme-color" content="#0A1420">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.unsplash.com data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A1420'/%3E%3Cpath d='M16 6 24 9.2v6.2c0 6.1-3.8 10-8 11.8-4.2-1.8-8-5.7-8-11.8V9.2z' fill='none' stroke='%2338BDF8' stroke-width='2.1' stroke-linejoin='round'/%3E%3Cpath d='m12 16 2.8 2.8 5.2-5.4' fill='none' stroke='%2338BDF8' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  .legal{ max-width:780px; }
+  .legal h1{ font-size:clamp(1.8rem,1rem + 2vw,2.6rem); margin-bottom:var(--sp-3); }
+  .legal h2{ font-size:1.2rem; margin:var(--sp-5) 0 var(--sp-2); }
+  .legal p, .legal li{ color:var(--muted); font-size:1rem; line-height:1.7; }
+  .legal ul{ margin:0 0 1em; padding-left:22px; }
+  .legal .updated{ font-family:var(--f-mono); font-size:.82rem; color:var(--muted); margin-bottom:var(--sp-5); }
+  .legal table{ width:100%; border-collapse:collapse; margin:var(--sp-2) 0 var(--sp-4); font-size:.94rem; }
+  .legal th, .legal td{ text-align:left; padding:10px 12px; border:1px solid var(--line); vertical-align:top; }
+  .legal th{ background:var(--bg-2); font-weight:700; width:34%; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">İçeriğe geç</a>
+
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+<!-- ÜST NAVİGASYON -->
+<header class="topbar" id="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="website.html#hero" aria-label="Örnek Güvenlik Sistemleri ana sayfa">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 3.5 26 7.5v7c0 7-4.5 11.5-10 13.5-5.5-2-10-6.5-10-13.5v-7z" opacity=".9"/>
+          <path d="m11.3 15.8 3.2 3.2 6.2-6.4"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">Örnek</span>
+        <span class="brand__tagline">Güvenlik Sistemleri</span>
+      </span>
+    </a>
+
+    <nav class="topnav" id="topnav" aria-label="Ana menü">
+      <a href="website.html#hakkimizda" class="topnav__link">Hakkımızda</a>
+      <a href="website.html#teknoloji"  class="topnav__link">Teknoloji</a>
+      <a href="website.html#urunler"    class="topnav__link">Ürünler</a>
+      <a href="website.html#iletisim"   class="topnav__link">İletişim</a>
+    </nav>
+
+    <div class="topbar__actions">
+      <a href="website.html#bize-ulasin" class="cart-link" id="cartLink" aria-label="Sepetim">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2.5 3.5h2.4l2 12.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6l1.4-7.7H6.2"/></svg>
+        <span class="cart-link__count" id="cartCount">0</span>
+      </a>
+      <a href="website.html#bize-ulasin" class="btn btn--primary btn--sm">Bize Ulaşın</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menüyü aç">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="website.html#hakkimizda">Hakkımızda</a>
+    <a href="website.html#teknoloji">Teknoloji</a>
+    <a href="website.html#urunler">Ürünler</a>
+    <a href="website.html#iletisim">İletişim</a>
+    <a href="website.html#bize-ulasin" class="mobile-menu__cta">Bize Ulaşın</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section">
+    <div class="wrap">
+      <a href="website.html#bize-ulasin" class="pdp-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 5-6 7 6 7M5 12h14"/></svg>
+        Forma dön
+      </a>
+
+      <div class="legal">
+        <p class="eyebrow">KVKK Aydınlatma Metni</p>
+        <h1>Keşif Talebi Formu — Kişisel Verilerin İşlenmesine İlişkin Aydınlatma Metni</h1>
+        <p class="updated">Son güncelleme: 2026 — bu metin, sitedeki "Bize Ulaşın" formunu doldurduğunuzda hangi verilerinizin, hangi amaçla ve nasıl işlendiğini açıklar.</p>
+
+        <h2>1. Veri Sorumlusu</h2>
+        <p>
+          Bu formu doldurduğunuzda paylaştığınız kişisel veriler, 6698 sayılı Kişisel Verilerin Korunması
+          Kanunu ("KVKK") uyarınca veri sorumlusu sıfatıyla Örnek Güvenlik Sistemleri tarafından
+          aşağıda açıklanan kapsamda işlenmektedir.
+        </p>
+        <table>
+          <tr><th>İletişim</th><td>destek@ornek.com · +90 212 000 00 00</td></tr>
+          <tr><th>Adres</th><td>Örnek Mah. Örnek Cad. No:1, İstanbul</td></tr>
+        </table>
+
+        <h2>2. Hangi Verileriniz İşleniyor</h2>
+        <p>Formu doldurduğunuzda aşağıdaki veriler işlenir:</p>
+        <ul>
+          <li><b>Ad Soyad</b> — zorunlu</li>
+          <li><b>Telefon numarası</b> — zorunlu, keşif randevusu için sizi aramak amacıyla</li>
+          <li><b>E-posta adresi</b> — isteğe bağlı</li>
+          <li><b>Sistem türü ve kurulum yeri tercihi</b> — isteğe bağlı</li>
+          <li><b>Yazdığınız mesaj</b> — isteğe bağlı</li>
+          <li><b>Sitede sepete eklediğiniz ürünler</b> — talebinizle birlikte gönderilirse</li>
+        </ul>
+
+        <h2>3. İşleme Amacı</h2>
+        <p>
+          Verileriniz yalnızca gönderdiğiniz keşif talebini değerlendirmek, sizinle iletişime geçip
+          randevu planlamak ve talebiniz doğrultusunda teklif hazırlamak amacıyla işlenir.
+          Verileriniz pazarlama/tanıtım amaçlı üçüncü bir listeye eklenmez, satılmaz ve
+          talebiniz kapsamı dışında bir amaçla kullanılmaz.
+        </p>
+
+        <h2>4. Hukuki Sebep</h2>
+        <p>
+          Verileriniz, KVKK'nın 5. maddesi uyarınca "bir sözleşmenin kurulması veya ifasıyla doğrudan
+          doğruya ilgili olması" (talep/teklif süreci) ve formdaki onay kutusuyla verdiğiniz
+          açık rızanız kapsamında işlenmektedir.
+        </p>
+
+        <h2>5. Verilerin Saklanması</h2>
+        <p>
+          Verileriniz, talebiniz sonuçlanana ve olası yasal saklama yükümlülüklerimiz sona erene kadar
+          güvenli şekilde saklanır. Verilerinizin silinmesini talep ettiğinizde, aşağıdaki 7. maddede
+          belirtilen iletişim kanalından başvurmanız yeterlidir; başvurunuz makul bir süre içinde
+          değerlendirilip sonuçlandırılır.
+        </p>
+
+        <h2>6. Verilerin Paylaşılması</h2>
+        <p>
+          Verileriniz, yasal bir zorunluluk olmadıkça üçüncü kişi ya da kurumlarla paylaşılmaz.
+          Talebiniz yalnızca Örnek Güvenlik Sistemleri bünyesindeki ilgili ekip tarafından görüntülenir.
+        </p>
+
+        <h2>7. KVKK Kapsamındaki Haklarınız</h2>
+        <p>KVKK'nın 11. maddesi uyarınca bize başvurarak şu haklara sahipsiniz:</p>
+        <ul>
+          <li>Kişisel verinizin işlenip işlenmediğini öğrenme</li>
+          <li>İşlenmişse buna ilişkin bilgi talep etme</li>
+          <li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme</li>
+          <li>Verinin eksik/yanlış işlenmişse düzeltilmesini isteme</li>
+          <li>Kanuni şartlar çerçevesinde verinin silinmesini/yok edilmesini isteme</li>
+          <li>İşlemenin kanuna aykırı yapılması hâlinde zararın giderilmesini talep etme</li>
+        </ul>
+        <p>
+          Bu haklarınızı kullanmak için <a href="mailto:destek@ornek.com">destek@ornek.com</a>
+          adresine, talebinizi ve kimliğinizi doğrulayabileceğimiz bilgileri belirterek yazılı olarak
+          başvurabilirsiniz.
+        </p>
+
+        <h2>8. Onayınız</h2>
+        <p>
+          Formdaki onay kutusunu işaretleyip talebinizi gönderdiğinizde, bu metni okuduğunuzu ve
+          yukarıda açıklanan kapsamda kişisel verilerinizin işlenmesini kabul ettiğinizi beyan etmiş
+          olursunuz. Onay vermek zorunda değilsiniz; ancak telefon ve ad-soyad bilgisi olmadan keşif
+          talebiniz değerlendirilemez.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="brand__text">
+        <span class="brand__name">Örnek</span>
+        <span class="brand__tagline">Güvenlik Sistemleri</span>
+      </span>
+      <p>Güvenlik kamera sistemleri, ağ altyapısı ve uzaktan izleme çözümleri.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Alt menü">
+      <a href="website.html#hakkimizda">Hakkımızda</a>
+      <a href="website.html#teknoloji">Teknoloji</a>
+      <a href="website.html#urunler">Ürünler</a>
+      <a href="website.html#iletisim">İletişim</a>
+      <a href="website.html#bize-ulasin">Bize Ulaşın</a>
+      <a href="kvkk.html">Aydınlatma Metni</a>
+    </nav>
+    <p class="footer__legal">© 2026 Örnek Güvenlik Sistemleri · Tanıtım amaçlı örnek sitedir.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
