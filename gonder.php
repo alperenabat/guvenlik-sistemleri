@@ -132,6 +132,12 @@ if ($cartSummary !== '' && (mb_strlen($cartSummary) > 1000 || preg_match('/[<>]/
     $errors[] = 'Sepet verisi geçersiz.';
 }
 
+/* KVKK onayı: script.js true gönderir, normal form gönderiminde işaretli
+   kutu "on" olarak gelir. Onay yoksa kişisel veri kaydedilmez. */
+if (!in_array($input['kvkk'] ?? null, [true, 'on'], true)) {
+    $errors[] = 'Devam etmek için Aydınlatma Metni onayı gerekiyor.';
+}
+
 if ($errors) {
     http_response_code(400);
     echo json_encode(['success' => false, 'message' => implode(' ', $errors)]);

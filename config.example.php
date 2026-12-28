@@ -44,8 +44,13 @@ function db(): PDO
     return $pdo;
 }
 
-/** Talep panelinin (talepler.php) giriş şifresi. */
-define('PANEL_SIFRE', 'BURAYA_GUCLU_BIR_SIFRE_YAZIN');
+/**
+ * Talep panelinin (talepler.php) giriş şifresinin hash'i — şifrenin kendisi
+ * DEĞİL. Hash üretmek için komut satırında:
+ *   php -r "echo password_hash('sifreniz', PASSWORD_DEFAULT);"
+ * Çıkan metni tek tırnak içinde aşağıya yapıştırın.
+ */
+define('PANEL_SIFRE_HASH', 'BURAYA_SIFRENIN_HASHINI_YAZIN');
 
 /** Yeni taleplerin bildirileceği e-posta adresi. */
 define('BILDIRIM_EPOSTA', 'BURAYA_KENDI_EPOSTANIZI_YAZIN@ornek.com');

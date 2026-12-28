@@ -7,9 +7,11 @@ RewriteRule "(^|/)\." - [F]
 # config.php içindeki veritabanı bilgileri, sunucu tarafında çalıştığı için
 # zaten tarayıcıya hiç gönderilmez — ama olası bir yanlış PHP yapılandırmasına
 # karşı ekstra bir güvenlik katmanı olarak burada da açıkça engelliyoruz.
-<Files "config.php">
+# README, schema ve örnek ayar dosyası da ziyaretçiyi ilgilendirmez.
+<FilesMatch "^(config\.php|config\.example\.php|guvenlik\.php|README\.md|schema\.sql)$">
     Require all denied
-</Files>
-<Files "guvenlik.php">
-    Require all denied
-</Files>
+</FilesMatch>
+
+# Site adresi açılınca ana sayfa gelsin; klasör içeriği hiçbir zaman listelenmesin.
+DirectoryIndex website.html
+Options -Indexes

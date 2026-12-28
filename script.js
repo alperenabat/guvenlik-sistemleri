@@ -617,6 +617,7 @@
         installPlace: document.getElementById('f-place').value,
         message: document.getElementById('f-msg').value.trim(),
         cartSummary: cartNames.length ? cartNames.join(', ') : '',
+        kvkk: document.getElementById('f-kvkk').checked,
         botcheck: honeypot ? honeypot.value : ''
       };
 

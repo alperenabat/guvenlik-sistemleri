@@ -16,9 +16,18 @@ session_set_cookie_params([
 ]);
 session_start();
 
+/* Panel kişisel veri gösterir: başka sitede çerçeve içinde açılamasın,
+   dışarıdan betik/kaynak yüklenmesin, tarayıcı önbelleğinde kalmasın. */
+header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+header('X-Frame-Options: DENY');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: no-referrer');
+header('Cache-Control: no-store');
+header_remove('X-Powered-By');
+
 /**
  * Gelen keşif taleplerini gösteren, şifre korumalı basit panel.
- * Panel şifresi config.php içindedir; o dosya git'e eklenmez.
+ * Şifrenin yalnızca hash'i config.php içindedir; o dosya git'e eklenmez.
  */
 
 require __DIR__ . '/config.php';
@@ -45,7 +54,7 @@ if (isset($_GET['cikis'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['sifre'])) {
     if (tooManyAttempts($loginLimitFile, $ip, 8, 15 * 60)) {
         $cokFazlaDeneme = true;
-    } elseif (hash_equals(PANEL_SIFRE, (string) $_POST['sifre'])) {
+    } elseif (is_string($_POST['sifre']) && password_verify($_POST['sifre'], PANEL_SIFRE_HASH)) {
         session_regenerate_id(true);
         $_SESSION['panel_giris'] = true;
     } else {
@@ -88,6 +97,9 @@ function h(string $v): string
   tr:last-child td{ border-bottom:0; }
   .empty{ color:var(--muted); padding:60px 20px; text-align:center; background:var(--card); border-radius:12px; border:1px solid var(--border); }
   .count{ color:var(--muted); font-size:.85rem; }
+  .sayfalar{ display:flex; justify-content:center; align-items:center; gap:18px; margin-top:18px; color:var(--muted); font-size:.9rem; }
+  .sayfalar a{ color:var(--text); padding:10px 14px; border:1px solid var(--border); border-radius:8px; text-decoration:none; }
+  .sayfalar a:hover{ background:var(--card); }
 </style>
 </head>
 <body>
@@ -114,13 +126,27 @@ function h(string $v): string
     </div>
 
     <?php
+      /* Sayfa başına 50 talep: binlerce kayıt olsa da panel hızlı açılır.
+         İstenen sayfa numarası 1 ile son sayfa arasına sıkıştırılır. */
+      $sayfaBoyu = 50;
+      $toplam = 0;
+      $sayfa = 1;
+      $sayfaSayisi = 1;
       $rows = [];
       $dbError = null;
       try {
-          $stmt = db()->query(
+          $toplam = (int) db()->query('SELECT COUNT(*) FROM talepler')->fetchColumn();
+          $sayfaSayisi = max(1, (int) ceil($toplam / $sayfaBoyu));
+          $istenen = filter_input(INPUT_GET, 'sayfa', FILTER_VALIDATE_INT) ?: 1;
+          $sayfa = min(max(1, $istenen), $sayfaSayisi);
+
+          $stmt = db()->prepare(
               'SELECT tarih, ad_soyad, telefon, eposta, sistem_turu, kurulum_yeri, mesaj, sepet_urunleri
-               FROM talepler ORDER BY tarih DESC'
+               FROM talepler ORDER BY tarih DESC, id DESC LIMIT :adet OFFSET :atla'
           );
+          $stmt->bindValue(':adet', $sayfaBoyu, PDO::PARAM_INT);
+          $stmt->bindValue(':atla', ($sayfa - 1) * $sayfaBoyu, PDO::PARAM_INT);
+          $stmt->execute();
           $rows = $stmt->fetchAll();
       } catch (PDOException $e) {
           $dbError = $e->getMessage();
@@ -142,7 +168,7 @@ function h(string $v): string
     <?php elseif (!$rows): ?>
       <p class="empty">Henüz gelen bir talep yok.</p>
     <?php else: ?>
-      <p class="count"><?= count($rows) ?> talep</p>
+      <p class="count"><?= $toplam ?> talep</p>
       <div class="table-scroll">
         <table>
           <thead>
@@ -159,6 +185,13 @@ function h(string $v): string
           </tbody>
         </table>
       </div>
+      <?php if ($sayfaSayisi > 1): ?>
+        <nav class="sayfalar" aria-label="Sayfalar">
+          <?php if ($sayfa > 1): ?><a href="?sayfa=<?= $sayfa - 1 ?>">← Daha yeni</a><?php endif; ?>
+          <span>Sayfa <?= $sayfa ?> / <?= $sayfaSayisi ?></span>
+          <?php if ($sayfa < $sayfaSayisi): ?><a href="?sayfa=<?= $sayfa + 1 ?>">Daha eski →</a><?php endif; ?>
+        </nav>
+      <?php endif; ?>
     <?php endif; ?>
   </div>
 
